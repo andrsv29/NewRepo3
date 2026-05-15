@@ -1,0 +1,40 @@
+﻿<Window x:Class="CollegeWpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CollegeWpfApp"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <TabControl x:Name="MainTabControl">
+
+            <TabItem x:Name="tabTeacher" Header="Журнал (Преподаватель)">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid x:Name="dgTeacherGrades" Grid.Column="0" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,10,0"/>
+
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Управление оценкой" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="ID Студента:"/>
+                        <TextBox x:Name="txtStudId" Margin="0,0,0,10"/>
+                        <TextBlock Text="ID Дисциплины:"/>
+                        <TextBox x:Name="txtDiscId" Margin="0,0,0,10"/>
+                        <TextBlock Text="Оценка (пусто = удалить):"/>
+                        <TextBox x:Name="txtGrade" Margin="0,0,0,10"/>
+                        <Button Content="Сохранить / Удалить" Click="btnSaveGrade_Click" Padding="5"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="tabStudent" Header="Мои оценки (Студент)">
+                <DataGrid x:Name="dgStudentGrades" AutoGenerateColumns="True" IsReadOnly="True" Margin="10"/>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
